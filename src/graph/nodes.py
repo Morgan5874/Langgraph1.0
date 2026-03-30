@@ -9,7 +9,6 @@
 import os
 from pathlib import Path
 
-from langchain.chat_models import init_chat_model
 from langchain_openai import ChatOpenAI
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
@@ -21,14 +20,12 @@ from ..tools.tools import get_research_tools
 # 辅助函数
 # ============================================================
 
-## 读取模型api 选择自己的模型 这里用的是百炼平台提供的大模型api
-ALIBABA_BASE_URL = os.environ.get("ALIBABA_BASE_URL")
-ALIBABA_API_KEY = os.getenv("ALIBABA_API_KEY")
-model = init_chat_model(
-    "deepseek-v3",  # 1. 模型名称：请在百炼控制台确认准确的 model ID
-    model_provider="openai",  # 2. 提供商：必须填 openai
-    base_url= ALIBABA_BASE_URL,  # 3. 地址：百炼的兼容入口
-    api_key=ALIBABA_API_KEY,  # 4. 你的百炼 API Key
+## 读取模型api 选择自己的模型 这里用的是智谱AI提供的大模型api
+ZHIPUAI_API_KEY = os.getenv("ZHIPUAI_API_KEY")
+model = ChatOpenAI(
+    model="glm-4.7",  # 使用 GLM-4.7 系列 (glm-4-plus / glm-4-0520 / glm-4-air)
+    base_url="https://open.bigmodel.cn/api/paas/v4/",  # 智谱AI API 地址
+    api_key=ZHIPUAI_API_KEY,  # 你的智谱 API Key
 )
 
 
